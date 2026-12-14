@@ -96,6 +96,9 @@ nav a:hover,nav a:focus-visible{color:#fff;background:#1B2C5A}
 .tag{display:inline-block;font-size:13px;font-weight:600;color:var(--rust);margin-bottom:10px}
 .checks{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:10px}
 .checks li{display:flex;gap:10px;font-size:16px}
+.flow{list-style:none;padding:0;margin:18px 0 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.flow li{padding:8px 14px;border-radius:999px;background:light-dark(#E4F2F9,#16233D);color:var(--head);font-weight:600;font-size:15px}
+.flow li+li::before{content:"\2192";margin-right:10px;color:var(--rust)}
 .checks svg{flex:none;margin-top:4px;color:var(--rust)}
 @media(max-width:760px){.pair{grid-template-columns:minmax(0,1fr)}}
 
@@ -213,9 +216,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
         <ul class="checks" id="incl"></ul>
       </div>
       <div class="card">
-        <span class="tag">First project, in progress</span>
-        <h3>Solid Structure Portable Buildings: order to delivery</h3>
-        <p style="color:var(--soft);margin-top:8px;font-size:16px">I'm working with Solid Structure Portable Buildings, a family-run dealer, to connect how orders, paperwork, delivery scheduling and payments move through their business. The full before-and-after story goes here once the project is live.</p>
+        <span class="tag">Client spotlight</span>
+        <h3>Solid Structure Portable Buildings</h3>
+        <p style="color:var(--soft);margin-top:8px;font-size:16px">For this family-run building dealer, I'm connecting every step an order takes, so it's entered once and everyone can see where it stands.</p>
+        <ol class="flow">
+          <li>Order</li><li>Paperwork</li><li>Delivery</li><li>Payment</li>
+        </ol>
       </div>
     </div>
   </div>
