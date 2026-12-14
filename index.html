@@ -112,6 +112,29 @@ nav a:hover,nav a:focus-visible{color:#fff;background:#1B2C5A}
 .small{font-size:14px;color:#B5C2DA;margin-top:18px}
 footer{background:#070D1C;color:#B5C2DA;font-size:14px;padding:26px 0}
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+/* phone */
+@media(max-width:600px){
+section{padding:56px 0}
+header .wrap{flex-wrap:nowrap;min-height:60px}
+.brand{font-size:16px;gap:8px}
+.brand small{font-size:12px}
+.logo{width:36px;height:36px}
+nav a{padding:10px 14px;border:1.5px solid #7F95C8;color:#F5F8FB;font-weight:600;white-space:nowrap}
+.hero{padding-top:32px}
+.hero .wrap>div:first-child{padding-bottom:8px!important}
+.cta .btn{width:100%}
+.grid,.types{gap:12px;margin-top:28px}
+.card,.types li{padding:18px;display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:14px;row-gap:4px;align-items:center}
+.card .icon,.types .icon{margin:0;grid-row:span 2;align-self:start}
+.card h3,.types strong{margin:0;font-size:18px}
+.card p,.types span{grid-column:2}
+.pair .card{display:block;padding:22px}
+.steps{gap:22px;margin-top:28px}
+.step b{font-size:36px}
+.ways .btn{width:100%;min-width:0}
+footer .wrap{flex-direction:column;gap:4px}
+}
 </style>
 </head>
 <body>
