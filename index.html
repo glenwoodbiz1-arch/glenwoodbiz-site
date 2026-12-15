@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Glenwood Business Systems | Less busywork. More business.</title>
 <meta name="claude:search" content="A one-page marketing website for a small local business-systems consultancy in Glenwood Springs, Colorado. Visitors read what the business fixes, how AI connects the software an owner already uses, how working together goes, who it serves, and how to book a free walkthrough. Navy and bright blue with an illustrated mountain and workflow hero, like a small-town service company's homepage.">
-<meta name="description" content="Less busywork. More business. Glenwood Business Systems helps local businesses get hours back every week: stop retyping, chasing paperwork and hunting for status. Setup plus monthly support. Free 30-minute walkthrough.">
+<meta name="description" content="Less busywork. More business. Glenwood Business Systems uses agentic AI to help local businesses get hours back every week: stop retyping, chasing paperwork and hunting for status. Setup plus monthly support. Free 30-minute walkthrough.">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -56,7 +56,7 @@ nav a:hover,nav a:focus-visible{color:#fff;background:#1B2C5A}
 .hero p{font-size:19px;color:#D5DEEE;margin-top:18px;max-width:34em}
 .where{display:flex;align-items:center;gap:8px;color:var(--gold);font-weight:600;font-size:15px;margin-bottom:16px}
 .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
-.hero .kicker{font-family:'Space Grotesk',sans-serif;font-size:clamp(22px,3vw,28px);font-weight:700;color:var(--gold);margin-top:16px}
+.hero .kicker{font-family:'Space Grotesk',sans-serif;font-size:clamp(22px,3vw,28px);font-weight:700;line-height:1.25;color:var(--gold);margin-top:16px}
 .hero .kicker+p{margin-top:10px}
 .saves{list-style:none;padding:0;margin:22px 0 0;display:flex;flex-wrap:wrap;gap:10px}
 .saves li{display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:#1B2C5A;color:#E8EDF6;font-size:15px;font-weight:500}
@@ -127,7 +127,18 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .grid.three{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
 .trust{display:flex;gap:10px;align-items:flex-start;margin-top:24px;color:var(--soft);font-size:16px;max-width:70ch}
 .trust svg{flex:none;margin-top:3px;color:var(--rust)}
-@media(max-width:760px){.aiflow{grid-template-columns:minmax(0,1fr);padding:20px;gap:14px}.hub{min-width:0}#ins li::after,#outs li::before{content:none}.side{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:760px){
+.aiflow{grid-template-columns:minmax(0,1fr);padding:18px;gap:0}
+.side{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.side::before{flex-basis:100%;text-align:center;font-size:13px;font-weight:600;color:var(--soft);margin-bottom:2px}
+#ins::before{content:"What comes in"}#outs::before{content:"Where it goes"}
+.side li{padding:9px 14px;border-radius:999px;font-size:14px;text-align:center}
+#ins li::after,#outs li::before{content:none}
+.hub{min-width:0;flex-direction:row;flex-wrap:wrap;justify-content:center;text-align:left;gap:4px 12px;padding:16px;margin:34px 0;position:relative}
+.hub img{width:44px;height:44px}
+.hub::before,.hub::after{content:"\2193";position:absolute;left:50%;transform:translateX(-50%);color:var(--rust);font-size:22px;font-weight:700;line-height:1}
+.hub::before{top:-29px}.hub::after{bottom:-29px}
+}
 
 /* phone */
 @media(max-width:600px){
@@ -164,7 +175,7 @@ footer .wrap{flex-direction:column;gap:4px}
     <nav aria-label="Main">
       <a class="hide" href="#what">What I fix</a>
       <a class="hide" href="#how">How it works</a>
-      <a class="hide" href="#ai">Where AI fits</a>
+      <a class="hide" href="#ai">Agentic AI</a>
       <a class="hide" href="#who">Who it's for</a>
       <a href="#contact">Contact</a>
     </nav>
@@ -177,7 +188,7 @@ footer .wrap{flex-direction:column;gap:4px}
     <div style="padding-bottom:48px">
       <div class="where"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Glenwood Springs, Colorado</div>
       <h1>Your business runs on systems. Let's make them work for you.</h1>
-      <p class="kicker">Get hours back every week.</p>
+      <p class="kicker">Agentic AI that gets you hours back every week.</p>
       <p>I map how work moves through your business, take the repetitive steps off your plate, and keep those systems running every month, so you spend your time on the work only you can do.</p>
       <ul class="saves">
         <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Less time retyping</li>
@@ -239,15 +250,16 @@ footer .wrap{flex-direction:column;gap:4px}
 
 <section id="ai">
   <div class="wrap">
-    <h2>AI that connects your software and the steps you still do by hand</h2>
-    <p class="lead">One piece of paper typed into four systems? Enter it once. I use AI to tie together the software you already pay for and the work that still happens on paper, in email and in someone's head, so details are entered once and flow where they belong. It's not a robot that answers your phone, and it's not there to replace your office staff. It takes the retyping off their plate.</p>
-    <div class="aiflow" role="img" aria-label="Paper forms, emails, web forms, spreadsheets and notes go into AI, which updates accounting, job management software, the calendar and the weekly report">
+    <h2>Agentic AI that connects your software and the steps you still do by hand</h2>
+    <p class="lead">Agentic AI doesn't just answer questions. It does the steps: reads the paperwork, updates your systems and drafts what comes next, the way a reliable assistant would.</p>
+    <p class="lead" style="margin-top:10px">One piece of paper typed into four systems? Enter it once. I use AI to tie together the software you already pay for and the work that still happens on paper, in email and in someone's head, so details are entered once and flow where they belong. It's not a robot that answers your phone, and it's not there to replace your office staff. It takes the retyping off their plate.</p>
+    <div class="aiflow" role="img" aria-label="Paper forms, emails, web forms, spreadsheets and notes go into AI agents, which update accounting, job management software, the calendar and the weekly report">
       <ul class="side" id="ins"></ul>
-      <div class="hub"><img src="logo-mark.png" alt="" width="56" height="56"><strong>AI does the busywork</strong><span>reads, fills in, checks</span></div>
+      <div class="hub"><img src="logo-mark.png" alt="" width="56" height="56"><strong>AI agents do the busywork</strong><span>reads, fills in, checks</span></div>
       <ul class="side" id="outs"></ul>
     </div>
     <div class="grid three" id="aiparts"></div>
-    <p class="trust"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>You stay in charge: your team approves anything important, your records stay in the software you own, and nothing goes to a customer without a person's OK.</p>
+    <p class="trust"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>You stay in charge: you decide which steps run on their own and which wait for your approval, and your records stay in the software you own. Once agentic AI is handling one job, you'll likely spot more it can take on.</p>
   </div>
 </section>
 
@@ -343,7 +355,7 @@ const ai={
 const aiparts=[
   ['read','Reads it once','Pulls customer, job and order details out of emails, forms, PDFs and photos of paperwork.'],
   ['fill','Fills it in everywhere','Puts those details into your accounting, job software and calendar, and drafts quotes and work orders from your templates.'],
-  ['check','Checks and sums up','Flags what is missing or slipping and writes your weekly summary in plain English.']
+  ['check','Keeps everyone updated','Flags what is missing or slipping, writes your weekly summary, and drafts customer updates that go out with or without your approval. Your choice.']
 ];
 document.getElementById('aiparts').innerHTML=aiparts.map(([i,t,d])=>`<div class="card"><div class="icon">${svg(ai[i])}</div><h3>${t}</h3><p>${d}</p></div>`).join('');
 const ti = {
