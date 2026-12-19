@@ -184,6 +184,46 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .hub::before{top:-29px}.hub::after{bottom:-29px}
 }
 
+
+/* case study */
+.pair.solo{grid-template-columns:minmax(0,1fr);max-width:760px;margin-left:auto;margin-right:auto}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:32px}
+.facts div{border-top:2px solid var(--gold);padding-top:12px}
+.facts b{display:block;font-family:'Space Grotesk',sans-serif;font-size:44px;line-height:1;color:var(--gold)}
+.facts span{font-size:15px;color:#D5DEEE}
+.cs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;margin-top:44px}
+.cs h3{color:#F5F8FB;margin-bottom:14px}
+.journey{list-style:none;counter-reset:j;padding:0;margin:0;display:grid;gap:0}
+.journey li{counter-increment:j;position:relative;padding:0 0 16px 44px;color:#D5DEEE;font-size:16px}
+.journey li::before{content:counter(j);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--gold);color:#0E1B3D;font-weight:700;font-size:14px;display:grid;place-items:center}
+.journey li::after{content:"";position:absolute;left:13px;top:30px;bottom:2px;width:2px;background:#1B2C5A}
+.journey li:last-child::after{display:none}
+.swaps{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.swaps li{background:#1B2C5A;border-radius:10px;padding:12px 14px;font-size:15px;color:#D5DEEE}
+.swaps s{color:#93A3C4}
+.swaps b{color:#F5F8FB;font-weight:600}
+.tools{margin-top:16px;font-size:15px;color:#B5C2DA}
+@media(max-width:760px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.facts b{font-size:36px}.cs{grid-template-columns:minmax(0,1fr);gap:28px}}
+
+
+/* together + contact */
+.duo{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:48px;align-items:start}
+.facts-me{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:0}
+.facts-me li{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;padding:14px 0;border-top:1px solid var(--line)}
+.facts-me li:last-child{border-bottom:1px solid var(--line)}
+.facts-me b{font-family:'Space Grotesk',sans-serif;font-size:18px;color:var(--head)}
+.facts-me span{color:var(--soft);font-size:16px}
+.price{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:14px;padding:30px}
+.price h3{color:var(--head);font-size:22px}
+.price p{color:var(--soft);margin-top:10px;font-size:16px}
+.price .btn{margin-top:24px;width:100%}
+.contact{text-align:left}
+.contact .lead{margin:14px 0 0}
+.cgrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:40px;align-items:center}
+.contact .ways{flex-direction:column;align-items:stretch;margin-top:0}
+.contact .ways .btn{width:100%;min-width:0}
+@media(max-width:860px){.duo,.cgrid{grid-template-columns:minmax(0,1fr);gap:32px}.facts-me li{grid-template-columns:minmax(0,1fr);gap:2px}}
+
 /* phone */
 @media(max-width:600px){
 section{padding:56px 0}
@@ -221,6 +261,7 @@ footer .wrap{flex-direction:column;gap:4px}
       <a class="hide" href="#how">How it works</a>
       <a class="hide" href="#ai">Agentic AI</a>
       <a class="hide" href="#who">Who it's for</a>
+      <a class="hide" href="#work">Client spotlight</a>
       <a href="#contact">Contact</a>
     </nav>
   </div>
@@ -315,47 +356,59 @@ footer .wrap{flex-direction:column;gap:4px}
   </div>
 </section>
 
-<section style="padding-top:0">
+<section id="work" class="band">
   <div class="wrap">
-    <h2>What working together looks like</h2>
-    <div class="pair">
-      <div class="card">
-        <span class="tag">Pricing</span>
-        <h3>A one-time setup, then a monthly plan</h3>
-        <p style="color:var(--soft);margin-top:8px;font-size:16px">Your price depends on how many parts of the business we bring together. You get a clear, fixed quote after the free walkthrough, before anything starts.</p>
-        <ul class="checks" id="incl"></ul>
+    <span class="tag" style="color:var(--gold)">Client spotlight</span>
+    <h2>Solid Structure Portable Buildings: from shop whiteboard to one shared system</h2>
+    <p class="lead">This family-run portable building business tracked builds on a shop whiteboard and paper checklists. Now every build is one record that moves from order to delivery, and owners, office, crew, drivers and dealers each see only the part they need.</p>
+    <div class="facts" id="facts"></div>
+    <div class="cs">
+      <div>
+        <h3>How a build moves now</h3>
+        <ol class="journey" id="journey"></ol>
       </div>
-      <div class="card">
-        <span class="tag">Client spotlight</span>
-        <h3>Solid Structure Portable Buildings</h3>
-        <p style="color:var(--soft);margin-top:8px;font-size:16px">For this family-run building dealer, I'm connecting every step an order takes, so it's entered once and everyone can see where it stands.</p>
-        <ol class="flow">
-          <li>Order</li><li>Paperwork</li><li>Delivery</li><li>Payment</li>
-        </ol>
+      <div>
+        <h3>What the system handles now</h3>
+        <ul class="swaps" id="swaps"></ul>
+        <p class="tools">Built on tools they already had or chose: Airtable, Google Sheets, Dropbox and Gmail, with Claude as the AI that reads the paperwork and keeps it all in step.</p>
       </div>
     </div>
   </div>
 </section>
 
-<section style="padding-top:0">
-  <div class="wrap about">
-    <div>
-      <span class="tag">About</span>
+<section id="together" class="together">
+  <div class="wrap duo">
+    <div class="me">
+      <span class="tag">Working together</span>
       <h2>Hi, I'm Anthony</h2>
-      <p class="lead">I started Glenwood Business Systems to help local owners get their evenings back. I'll sit down with you, learn how your business actually runs, and set up systems that fit it, not the other way around. I'm local, and you can always reach me directly.</p>
+      <p class="lead">I started Glenwood Business Systems to help local owners get their evenings back. I'll sit down with you, learn how your business actually runs, and set up systems that fit it, not the other way around.</p>
+      <ul class="facts-me">
+        <li><b>Local</b><span>Based in Glenwood Springs, in person across the valley</span></li>
+        <li><b>One person</b><span>The same person from walkthrough to monthly support</span></li>
+        <li><b>Your tools</b><span>Built on software you already use wherever possible</span></li>
+      </ul>
+    </div>
+    <div class="price">
+      <span class="tag">Pricing</span>
+      <h3>A one-time setup, then a monthly plan</h3>
+      <p>Your price depends on how many parts of the business we bring together. You get a clear, fixed quote after the free walkthrough, before anything starts.</p>
+      <ul class="checks" id="incl"></ul>
+      <a class="btn gold" href="#contact">Book a free walkthrough</a>
     </div>
   </div>
 </section>
 
 <section id="contact" class="contact">
-  <div class="wrap">
-    <h2>Let's find your hours back</h2>
-    <p class="lead">Book a free 30-minute walkthrough. No pitch deck, no pressure, just a clear look at where your time is going.</p>
+  <div class="wrap cgrid">
+    <div>
+      <h2>Let's find your hours back</h2>
+      <p class="lead">Book a free 30-minute walkthrough. No pitch deck, no pressure, just a clear look at where your time is going.</p>
+      <p class="small">Serving Glenwood Springs, the Roaring Fork Valley and businesses anywhere by video call.</p>
+    </div>
     <div class="ways">
       <a class="btn gold" href="tel:+19704564372">Call or text (970) 456-4372</a>
       <a class="btn ghost" href="mailto:anthony@glenwoodbiz.com?subject=Free%20walkthrough">anthony@glenwoodbiz.com</a>
     </div>
-    <p class="small">Serving Glenwood Springs, the Roaring Fork Valley and businesses anywhere by video call.</p>
   </div>
 </section>
 </main>
@@ -402,6 +455,12 @@ const aiparts=[
   ['check','Keeps everyone updated','Flags what is missing or slipping, writes your weekly summary, and drafts customer updates that go out with or without your approval. Your choice.']
 ];
 document.getElementById('aiparts').innerHTML=aiparts.map(([i,t,d])=>`<div class="card"><div class="icon">${svg(ai[i])}</div><h3>${t}</h3><p>${d}</p></div>`).join('');
+const facts=[['5','people groups, each with their own view'],['3','role-based boards: shop, office TV, dealers'],['10','automations and scheduled tasks running'],['2','PDFs made from every build sheet']];
+document.getElementById('facts').innerHTML=facts.map(([n,t])=>`<div><b>${n}</b><span>${t}</span></div>`).join('');
+const journey=['The office saves a build sheet, as always.','The system reads it, creates the build record and checklist, suggests a bay and attaches the crew PDF.','The card shows when the metal arrives, straight from the supplier\'s invoice email.','Crew check off work, and the build moves to the next stage on its own.','An owner inspects the finished build and picks a driver.','The driver gets an email with the delivery details and a customer copy of the build sheet.','The driver checks Delivered, and the build record updates.'];
+document.getElementById('journey').innerHTML=journey.map(t=>`<li>${t}</li>`).join('');
+const swaps=[['Office and TV board','every build by type and stage, in place of the shop whiteboard'],['Crew checklist','work checked off moves the build forward, in place of paper'],['Paperwork','a crew copy and a customer copy made from each build sheet'],['Driver handoff','the driver is emailed the delivery details after inspection'],['Dealer board','read-only builds and available stock, with photos'],['Payroll support','each person\'s estimated weekly pay from their completed work']];
+document.getElementById('swaps').innerHTML=swaps.map(([a,b])=>`<li><b>${a}:</b> ${b}</li>`).join('');
 const ti = {
   build:'<path d="M3 21h18M5 21V10l7-5 7 5v11"/><path d="M10 21v-6h4v6"/>',
   box:'<path d="M3 7l9-4 9 4-9 4z"/><path d="M3 7v10l9 4 9-4V7M12 11v10"/>',
@@ -418,7 +477,7 @@ const types = [
 ];
 document.getElementById('types').innerHTML = types.map(([i,t,d]) => `<li><div class="icon">${svg(ti[i])}</div><strong>${t}</strong><span>${d}</span></li>`).join('');
 
-const incl = ['Free 30-minute walkthrough first','Setup built around tools you already use','Monthly support, fixes and improvements','One local person to call when something comes up'];
+const incl = ['Free 30-minute walkthrough first','Setup built around tools you already use','Monthly support, fixes and improvements'];
 const chk = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg>';
 document.getElementById('incl').innerHTML = incl.map(t => `<li>${chk}<span>${t}</span></li>`).join('');
 }
