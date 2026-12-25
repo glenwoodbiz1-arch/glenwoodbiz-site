@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Glenwood Business Systems | Less busywork. More business.</title>
-<meta name="claude:search" content="A one-page marketing website for a small local business-systems consultancy in Glenwood Springs, Colorado. Visitors read what the business fixes, how AI connects the software an owner already uses, how working together goes, who it serves, and how to book a free walkthrough. Navy and bright blue with an illustrated mountain and workflow hero, like a small-town service company's homepage.">
+<meta name="claude:search" content="A one-page marketing website for a small local business-systems consultancy in Glenwood Springs, Colorado. Visitors read what the business fixes, how AI connects the software an owner already uses, how working together goes, who it serves, and how to book a free walkthrough. Navy and bright blue with an interactive dot-field hero where jobs travel along a mountain-shaped line, like a small-town service company's homepage.">
 <meta name="description" content="Less busywork. More business. Glenwood Business Systems uses agentic AI to help local businesses get hours back every week: stop retyping, chasing paperwork and hunting for status. Setup plus monthly support. Free 30-minute walkthrough.">
 <link rel="canonical" href="https://glenwoodbiz.com/">
 <meta property="og:type" content="website">
@@ -105,8 +105,13 @@ nav a:hover,nav a:focus-visible{color:#fff;background:#1B2C5A}
 .saves{list-style:none;padding:0;margin:22px 0 0;display:flex;flex-wrap:wrap;gap:10px}
 .saves li{display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:#1B2C5A;color:#E8EDF6;font-size:15px;font-weight:500}
 .saves svg{color:var(--gold)}
-.hero-art svg{width:100%;height:auto;display:block}
-.hero-art{align-self:end}
+.hero{position:relative}
+#field{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
+.hero .wrap{position:relative;z-index:1;pointer-events:none}
+.hero .wrap a,.hero .wrap button{pointer-events:auto}
+.stage{height:420px;align-self:stretch;min-height:420px}
+.stage-hint{position:absolute;right:20px;bottom:14px;margin:0!important;font-size:13px!important;color:#93A3C4!important}
+@media(max-width:860px){.stage{height:250px;min-height:250px}.stage-hint{left:20px;right:auto}}
 @media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero{padding-top:40px}}
 
 /* problems */
@@ -277,7 +282,8 @@ footer .foot-base{flex-direction:column;gap:4px}
 </header>
 
 <main id="top">
-<section class="hero">
+<section class="hero" id="hero">
+  <canvas id="field" aria-label="Interactive animation: a field of dots where jobs travel along a mountain-shaped line from new order to paperwork, schedule, billing and a weekly report" role="img"></canvas>
   <div class="wrap">
     <div style="padding-bottom:48px">
       <div class="where"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Glenwood Springs, Colorado</div>
@@ -294,31 +300,8 @@ footer .foot-base{flex-direction:column;gap:4px}
         <a class="btn ghost" href="#how">See how it works</a>
       </div>
     </div>
-    <div class="hero-art">
-      <svg viewBox="0 0 560 420" role="img" aria-label="Illustration: a job moving from order to paperwork, schedule, billing and a weekly report, in front of Colorado mountains">
-        <path d="M0 250 L80 170 L130 210 L210 110 L290 200 L350 150 L430 230 L500 170 L560 220 L560 420 L0 420Z" fill="#1B2C5A"/>
-        <path d="M210 110 L240 145 L222 140 L210 152 L196 138 L185 141Z" fill="#F5F8FB" opacity=".85"/>
-        <path d="M350 150 L372 176 L358 172 L348 182 L338 172 L330 174Z" fill="#F5F8FB" opacity=".7"/>
-        <path d="M0 300 L70 250 L150 290 L240 230 L330 285 L420 245 L560 300 L560 420 L0 420Z" fill="#132247"/>
-        <circle cx="470" cy="80" r="26" fill="#BFE9F5" opacity=".85"/>
-        <path d="M60 330 C 140 330, 150 260, 230 260 S 330 330, 410 300 S 480 240, 520 240" fill="none" stroke="#19B5DB" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/>
-        <g font-family="Inter, sans-serif" font-size="14" font-weight="600" fill="#0E1B3D">
-          <g transform="translate(18 304)"><rect width="96" height="44" rx="8" fill="#F5F8FB"/><text x="48" y="27" text-anchor="middle">New order</text></g>
-          <g transform="translate(180 236)"><rect width="104" height="44" rx="8" fill="#F5F8FB"/><text x="52" y="27" text-anchor="middle">Paperwork</text></g>
-          <g transform="translate(330 300)"><rect width="104" height="44" rx="8" fill="#F5F8FB"/><text x="52" y="27" text-anchor="middle">Schedule</text></g>
-          <g transform="translate(446 218)"><rect width="96" height="44" rx="8" fill="#F5F8FB"/><text x="48" y="27" text-anchor="middle">Billing</text></g>
-        </g>
-        <g transform="translate(372 40)">
-          <rect width="150" height="110" rx="10" fill="#F5F8FB"/>
-          <text x="14" y="26" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="700" fill="#0E1B3D">Monday report</text>
-          <rect x="14" y="40" width="96" height="10" rx="3" fill="#0E1B3D"/>
-          <rect x="14" y="58" width="66" height="10" rx="3" fill="#1F5FB0"/>
-          <rect x="14" y="76" width="118" height="10" rx="3" fill="#19B5DB"/>
-          <text x="14" y="102" font-family="Inter, sans-serif" font-size="10" fill="#46506A">jobs · owed · slipping</text>
-        </g>
-        <path d="M494 218 L470 160" stroke="#19B5DB" stroke-width="2" stroke-dasharray="2 6" stroke-linecap="round"/>
-      </svg>
-    </div>
+    <div class="stage" id="stage" aria-hidden="true"></div>
+    <p class="stage-hint" id="stagehint">Move your cursor or tap to send a job through.</p>
   </div>
 </section>
 
@@ -494,6 +477,80 @@ document.getElementById('types').innerHTML = types.map(([i,t,d,u]) => `<li><a cl
 const incl = ['Free 30-minute walkthrough first','Setup built around tools you already use','Monthly support, fixes and improvements'];
 const chk = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg>';
 document.getElementById('incl').innerHTML = incl.map(t => `<li>${chk}<span>${t}</span></li>`).join('');
+}
+</script>
+
+<script>
+{
+const cv=document.getElementById('field'),hero=document.getElementById('hero'),stage=document.getElementById('stage');
+const ctx=cv.getContext('2d');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const G=20, STOPS=['New order','Paperwork','Schedule','Billing','Weekly report'];
+// ridge shaped path in stage space (0..1)
+const P=[[0,.86],[.07,.78],[.2,.5],[.31,.32],[.43,.6],[.55,.56],[.69,.28],[.78,.4],[.9,.12],[1,.2]];
+const STOPI=[1,3,5,7,8];
+let W,H,dpr,dots=[],path=[],stops=[],pulses=[],mouse={x:-999,y:-999,on:false},last=0,flash=[0,0,0,0,0];
+function cr(p0,p1,p2,p3,t){const t2=t*t,t3=t2*t;return .5*((2*p1)+(-p0+p2)*t+(2*p0-5*p1+4*p2-p3)*t2+(-p0+3*p1-3*p2+p3)*t3)}
+function build(){
+  dpr=Math.min(devicePixelRatio||1,2);W=hero.clientWidth;H=hero.clientHeight;
+  cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+  const hr=hero.getBoundingClientRect(),sr=stage.getBoundingClientRect();
+  const sx=sr.left-hr.left,sy=sr.top-hr.top,sw=sr.width,sh=sr.height;
+  const pts=P.map(([x,y])=>[sx+x*sw,sy+y*sh]);
+  path=[];const cum=[0];let len=0;
+  for(let i=0;i<pts.length-1;i++){const a=pts[Math.max(i-1,0)],b=pts[i],c=pts[i+1],d=pts[Math.min(i+2,pts.length-1)];
+    for(let k=0;k<24;k++){const t=k/24;path.push([cr(a[0],b[0],c[0],d[0],t),cr(a[1],b[1],c[1],d[1],t),i])}}
+  path.push([...pts[pts.length-1],pts.length-1]);
+  for(let i=1;i<path.length;i++){len+=Math.hypot(path[i][0]-path[i-1][0],path[i][1]-path[i-1][1]);cum.push(len)}
+  path.forEach((p,i)=>p[3]=cum[i]/len);
+  stops=STOPI.map((pi,k)=>{const p=pts[pi];const j=path.findIndex(q=>q[2]===pi);return {x:p[0],y:p[1],t:path[j].t??path[j][3],label:STOPS[k]}});
+  dots=[];
+  for(let y=G/2;y<H;y+=G)for(let x=G/2;x<W;x+=G){
+    let best=1e9,bt=0;for(let i=0;i<path.length;i+=2){const d=(path[i][0]-x)**2+(path[i][1]-y)**2;if(d<best){best=d;bt=path[i][3]}}
+    best=Math.sqrt(best);
+    dots.push({x,y,on:best<G*.72,t:bt,below:best>G*.72&&isBelow(x,y)});
+  }
+}
+function isBelow(x,y){if(x<path[0][0]||x>path[path.length-1][0])return false;let n=path[0];for(const p of path){if(Math.abs(p[0]-x)<Math.abs(n[0]-x))n=p}const sb=stage.getBoundingClientRect(),hb=hero.getBoundingClientRect();return y>n[1]&&y<sb.bottom-hb.top+G}
+function pill(x,y,text,glow){
+  ctx.font='600 13px Inter, system-ui, sans-serif';const w=ctx.measureText(text).width+20,h=28;
+  let px=Math.min(Math.max(x-w/2,6),W-w-6),py=y-h-14;
+  ctx.fillStyle=glow>0?`rgba(25,181,219,${.25+glow*.75})`:'rgba(245,248,251,.92)';
+  ctx.beginPath();ctx.roundRect(px,py,w,h,7);ctx.fill();
+  ctx.fillStyle=glow>.4?'#0E1B3D':'#0E1B3D';ctx.fillText(text,px+10,py+18.5);
+  ctx.fillStyle=glow>0?'#19B5DB':'#F5F8FB';ctx.beginPath();ctx.arc(x,y,4.5+glow*3,0,7);ctx.fill();
+}
+function send(){pulses.push({t:0,v:.16+Math.random()*.05})}
+function frame(now){
+  const dt=Math.min((now-last)/1000||0,.05);last=now;
+  ctx.clearRect(0,0,W,H);
+  for(const p of pulses)p.t+=p.v*dt;
+  pulses=pulses.filter(p=>p.t<1.08);
+  flash=flash.map(f=>Math.max(0,f-dt*1.4));
+  for(const p of pulses)stops.forEach((s,k)=>{if(Math.abs(p.t-s.t)<.012)flash[k]=1});
+  ctx.strokeStyle='rgba(25,181,219,.28)';ctx.lineWidth=1.5;ctx.setLineDash([2,6]);ctx.beginPath();path.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.stroke();ctx.setLineDash([]);
+  for(const d of dots){
+    let r=1.1,a=.16,c='181,194,218';
+    if(d.below){a=.5;c='90,160,235';r=1.6}
+    if(d.on){r=1.7;a=.55;c='25,181,219';
+      for(const p of pulses){const k=p.t-d.t;if(k>=0&&k<.09){const f=1-k/.09;r+=2.6*f;a=Math.min(1,a+.45*f)}}}
+    if(mouse.on){const m=Math.hypot(d.x-mouse.x,d.y-mouse.y);if(m<140){const f=(1-m/140)**2;r+=2.2*f;a=Math.min(1,a+.6*f);if(!d.on)c='120,210,235'}}
+    ctx.fillStyle=`rgba(${c},${a})`;ctx.beginPath();ctx.arc(d.x,d.y,r,0,7);ctx.fill();
+  }
+  for(const p of pulses){if(p.t>1)continue;const i=Math.min(path.length-1,Math.round(p.t*(path.length-1)));const q=path.find(z=>z[3]>=p.t)||path[i];
+    const g=ctx.createRadialGradient(q[0],q[1],0,q[0],q[1],26);g.addColorStop(0,'rgba(25,181,219,.9)');g.addColorStop(1,'rgba(25,181,219,0)');
+    ctx.fillStyle=g;ctx.beginPath();ctx.arc(q[0],q[1],26,0,7);ctx.fill();ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(q[0],q[1],4,0,7);ctx.fill()}
+  stops.forEach((s,k)=>pill(s.x,s.y,s.label,flash[k]));
+  if(!reduce)requestAnimationFrame(frame);
+}
+function pos(e){const r=hero.getBoundingClientRect();mouse.x=e.clientX-r.left;mouse.y=e.clientY-r.top;mouse.on=true}
+hero.addEventListener('pointermove',e=>{pos(e)});
+hero.addEventListener('pointerleave',()=>{mouse.on=false});
+hero.addEventListener('pointerdown',e=>{if(e.target.closest('a'))return;pos(e);send();if(reduce)frame(performance.now())});
+const ro=new ResizeObserver(()=>{build();if(reduce)frame(performance.now())});ro.observe(hero);
+build();
+if(reduce){pulses=[{t:.55,v:0}];frame(0)}
+else{send();setInterval(()=>{if(!document.hidden&&pulses.length<3)send()},2600);requestAnimationFrame(frame)}
 }
 </script>
 <script data-goatcounter="https://glenwoodbiz.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
